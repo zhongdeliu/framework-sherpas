@@ -1,0 +1,14 @@
+{
+  "name": "zl-angular-expert",
+  "owner": {
+    "name": "Zhongde Liu"
+  },
+  "description": "Angular expert buddy skills for enterprise Angular teams.",
+  "plugins": [
+    {
+      "name": "zl-angular-expert",
+      "source": "./",
+      "description": "Angular expert buddy skills (zla-*) for enterprise Angular applications."
+    }
+  ]
+}
