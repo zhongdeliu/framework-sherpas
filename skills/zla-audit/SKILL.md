@@ -25,11 +25,13 @@ Use `projects/`, `apps/`, `libs/` instead of `src` for workspaces. If available 
 `npm run lint`, `npm test -- --watch=false` (or note why not), `npm audit --omit=dev`, `npm outdated`. Ask before long-running or networked commands.
 
 ## Step 2 — Probe
-Run the patterns in `references/red-flag-probes.md`; sample hits and confirm by reading code. Note representative `file:line` evidence.
+Run the patterns and script probes (teardown ratio, unused deps, widget detection) in `references/red-flag-probes.md`; quote all globs; sample hits and confirm by reading code. Note representative `file:line` evidence.
 
 ## Step 3 — Score
 For each of the 9 dimensions in `references/audit-checklist.md`, score 0–4 with 2–5 evidence bullets. Mark N/A where a dimension
 doesn't apply (e.g. SSR checks in a CSR-only back-office). Weight by context (public/SEO, regulated, team size).
+If the app is an Angular Elements widget (`createCustomElement`), apply the widget context module from the checklist
+and re-weight host-owned concerns.
 Judge against **the project's own Angular version** — don't penalize a v15 app for missing v20 features; list them under upgrade health instead.
 
 ## Step 4 — Report
@@ -53,6 +55,6 @@ Each roadmap item: outcome, effort (S/M/L), owner role, which zla-* skill helps 
 - Keep it actionable for a team lead: prioritize; don't dump 200 nits.
 
 ## References
-- `references/audit-checklist.md` — inventory, 9 dimensions with checks, scoring scale.
-- `references/red-flag-probes.md` — ripgrep probes.
+- `references/audit-checklist.md` — inventory, widget context module, 9 dimensions with checks, scoring scale.
+- `references/red-flag-probes.md` — ripgrep probes + script probes.
 - `references/angular-best-practices.md` — rule IDs/severity to cite in findings.

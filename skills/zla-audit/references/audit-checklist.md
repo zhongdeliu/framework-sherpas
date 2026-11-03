@@ -16,6 +16,21 @@ only for public apps; SSR checks only if SSR is used).
 - Docs: README, CONTRIBUTING, CHANGELOG, `docs/adr`, architecture docs, Storybook, Compodoc.
 Quick counts: components, services, routes (lazy vs eager), `@Component` vs `OnPush` (≤v21) or vs `Eager`/`Default` (v22+), `*.spec.ts`.
 
+## Context module — Angular Elements / embedded widgets
+Apply when `createCustomElement` is present (the app ships as a custom element into a host shell, CMS or other framework).
+Re-weight: routing, SSR, SEO and page-level security headers usually belong to the host — mark them N/A and say so.
+- [ ] Ownership documented: what the host provides (CSP, auth token, error tracking, fonts, global styles) vs what the widget owns.
+- [ ] Bundle: one script per widget is normal, but it is paid by every host page — budgets set, bundle analyzed, `@defer` instead of lazy routes.
+- [ ] Change detection: zone.js in a widget patches the *host* page's async APIs and can clash with other widgets → OnPush, then zoneless.
+- [ ] Style isolation: `ViewEncapsulation.ShadowDom` on the root (or strict prefixing); design-system styles imported once; no global leakage either way.
+  With ShadowDom, global CSS and fonts from the host don't apply — check DS theming and `@font-face` handling.
+- [ ] Contract: element inputs/attributes and emitted events typed, versioned and documented; tolerant of being created/destroyed repeatedly
+  (no state leaks across instances in root services; subscriptions torn down).
+- [ ] Naming/caching: fixed bundle names (`outputHashing: none`) need `Cache-Control: no-cache` + ETag, or a manifest with hashed names.
+- [ ] CORS for the static bundle is explicit (no credentials with `*`); no secrets in the bundle; tokens received from the host stay in memory.
+- [ ] Failure mode: the widget renders a fallback when config/token is missing and never breaks the host page (errors caught at bootstrap).
+- [ ] Integration tests run the widget inside a real or simulated host (shell simulator, Playwright).
+
 ## 1. Architecture & structure
 - [ ] Feature-based (or clearly layered) structure; one concept per file; no type-based top-level dumping grounds.
 - [ ] Feature boundaries: public APIs (`index.ts`), no deep cross-feature imports, lint-enforced boundaries (Nx/Sheriff/eslint-plugin-boundaries).

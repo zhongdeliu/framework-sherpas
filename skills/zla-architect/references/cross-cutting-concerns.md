@@ -75,6 +75,15 @@ a11y, overlay, portal, scrolling (virtual scroll), drag-drop, table, tree, menu,
 ## Web Components / Angular Elements
 - Angular Elements (`createCustomElement`) to embed Angular in CMS/legacy/other frameworks or MFEs.
   Cost: each element carries Angular runtime unless shared; watch bundle size.
+- Widget design rules:
+  - Define the host contract up front: inputs/attributes, emitted `CustomEvent`s, what the host provides (token, config,
+    locale, error tracking, CSP) — document and version it.
+  - Root component `ViewEncapsulation.ShadowDom` for style isolation; import design-system styles once inside the shadow root;
+    plan fonts and theming (host CSS doesn't cross the shadow boundary, CSS custom properties do).
+  - Prefer OnPush → zoneless: zone.js loaded by a widget patches the host page and every other widget on it.
+  - No routing inside a widget unless it owns the URL; use `@defer` for code splitting.
+  - Must survive repeated create/destroy: no per-instance state in root singletons, all subscriptions torn down.
+  - Fail soft: catch bootstrap/config errors and render a fallback instead of breaking the host.
 - Lit for framework-agnostic design-system primitives consumed by many stacks.
 - Shared component libraries: semver, private registry, documented inputs/events/a11y/theming tokens,
   changelog + migration notes, visual + contract tests.
