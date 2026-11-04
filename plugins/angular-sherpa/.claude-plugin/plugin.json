@@ -1,0 +1,9 @@
+{
+  "name": "angular-sherpa",
+  "version": "0.1.0",
+  "description": "Angular expert buddy: architecture, state & data, review, audit, testing, performance, security, delivery, styling, workspace setup and modernization for enterprise Angular apps.",
+  "author": {
+    "name": "Zhongde Liu"
+  },
+  "keywords": ["angular", "frontend", "architecture", "code-review", "testing", "performance", "security"]
+}

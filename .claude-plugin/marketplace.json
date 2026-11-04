@@ -1,14 +1,14 @@
 {
-  "name": "zl-angular-expert",
+  "name": "framework-sherpas",
   "owner": {
     "name": "Zhongde Liu"
   },
-  "description": "Angular expert buddy skills for enterprise Angular teams.",
+  "description": "Expert buddy skill plugins for frontend frameworks, plus shared web foundations.",
   "plugins": [
     {
-      "name": "zl-angular-expert",
-      "source": "./",
-      "description": "Angular expert buddy skills (zla-*) for enterprise Angular applications."
+      "name": "angular-sherpa",
+      "source": "./plugins/angular-sherpa",
+      "description": "Angular expert buddy skills (angular-*) for enterprise Angular applications."
     }
   ]
 }
