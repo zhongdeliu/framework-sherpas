@@ -3,7 +3,7 @@
 ## Test levels
 | Level | What | Tool |
 |---|---|---|
-| PR | Lighthouse on critical routes, route/bundle budgets; fail only on meaningful regressions; separate mobile/desktop thresholds | Lighthouse CI, Angular budgets |
+| PR | Lighthouse on critical routes, route/bundle budgets; fail only on meaningful regressions; separate mobile/desktop thresholds | Lighthouse CI, framework/bundler budgets |
 | Nightly / pre-release | scripted journeys, realistic network/geo, repeat views, trace analysis, backend load, cache effectiveness | WebPageTest, k6 (+ k6/browser), Playwright traces |
 | Production | RUM (CWV p75), APM, API p95/p99, error rate, alerts on regression | web-vitals → RUM backend, Sentry/Datadog/App Insights, Grafana |
 Lab = regression detection; field = truth.
@@ -39,11 +39,11 @@ volumes · production-like env · baselines · load/stress/spike/soak/scalabilit
 third parties) · percentiles not averages · test APIs separately · cold vs warm cache · graceful degradation under load
 (rate limits, circuit breakers) · version scenarios and results · retest after changes.
 
-## Profiling workflow (Angular)
+## Profiling workflow
 1. Reproduce one slow interaction **in a production build** (dev mode adds checks).
 2. Chrome DevTools **Performance** panel (+ Performance Insights): record, find long tasks > 50 ms, LCP breakdown, layout shifts, render-blocking.
-3. Angular DevTools: **Profiler** (CD cycles, costly components), **Components** (state, signals, inputs), **Injector Tree**
-   (duplicate service instances, provider scope), **Router Tree** (lazy boundaries, guard/resolver waterfalls).
+3. Framework devtools (Angular DevTools, React DevTools, Vue DevTools…): profiler for costly components and render cycles,
+   component state, router/lazy boundaries. The framework skill has the specifics.
 4. Map hotspot → code path (template expression, list rendering, derived state, handler, third-party, resolver).
 5. Apply **one** targeted fix → re-profile under identical conditions (CPU 4–6× + network throttling).
 Other panels: Network (waterfalls, caching, compression), Rendering (paint flashing, layout shift regions, FPS), Coverage (unused JS/CSS),

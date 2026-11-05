@@ -25,7 +25,7 @@ Auto-waiting actions + web-first assertions (`await expect(locator).toBeVisible(
 
 ## Mocking
 - API: `page.route('**/api/v1/orders', r => r.fulfill({ json }))`; patch real data with `route.fetch()` + `fulfill`.
-- Centralized mocks (ng-apimock, MSW) keep specs focused on behavior.
+- Centralized mocks (MSW, or the framework's mock server) keep specs focused on behavior.
 - Browser APIs: `page.addInitScript()` before load.
 - Time: `page.clock.setFixedTime()` (default), `clock.install()` + `fastForward/tick` for timers; put in fixtures.
 - Policy: mock in most functional tests; keep a **smoke suite against a production-like environment with real data**.

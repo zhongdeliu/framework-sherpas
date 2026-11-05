@@ -13,14 +13,14 @@ Server/CDN config can cancel out every bundle-size win. Treat it as frontend per
 |---|---|
 | hashed bundles/styles/fonts/images (`main.abc123.js`) | `public, max-age=31536000, immutable` |
 | `index.html`, other non-hashed entry points | `no-cache` (or `max-age=0, must-revalidate`) + ETag |
-| `ngsw.json`, `ngsw-worker.js`, runtime `config.json` | `no-cache` |
+| service-worker script + manifest, runtime `config.json` | `no-cache` |
 | non-hashable resources | ETag / Last-Modified → 304 |
 ```nginx
 etag on;
 location / { try_files $uri $uri/ /index.html; add_header Cache-Control "no-cache, must-revalidate"; }
 location ~* \.(?:css|js|woff2|png|jpg|jpeg|svg|webp|avif)$ { add_header Cache-Control "public, max-age=31536000, immutable" always; }
 ```
-Careful: a `json` extension rule must not catch `ngsw.json`/`config.json`. Keep old hashed assets during rollouts.
+Careful: a `json` extension rule must not catch service-worker manifests or `config.json`. Keep old hashed assets during rollouts.
 
 ## CDN & edge
 Hashed assets cached a year; entry points revalidated; TTLs per content type; dynamic data seconds–minutes only when privacy allows;
@@ -51,6 +51,6 @@ stateless instances (external session/cache), autoscale on p95/p99 latency + sat
 rolling/blue-green with connection draining.
 
 ## API latency (backend side of frontend perf)
-Fix N+1 / slow queries / missing indexes; aggregate or batch calls (without oversized payloads); `shareReplay` + idempotent GET
-caching with invalidation; optimistic UI for low-risk actions; pagination + compact payloads; edge-cache stable public reads
+Fix N+1 / slow queries / missing indexes; aggregate or batch calls (without oversized payloads); idempotent GET
+client-side request dedup/caching with invalidation; optimistic UI for low-risk actions; pagination + compact payloads; edge-cache stable public reads
 (config, reference data) with TTL.

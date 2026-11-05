@@ -59,3 +59,40 @@ Publish generated docs as a pipeline artifact or static site.
 Treat AI output as draft: reviewed for architecture, security, a11y, perf and conventions. Connect agents to
 project context (Angular CLI MCP server, Angular's official agent skills — `npx skills add https://github.com/angular/skills` —
 skills like this plugin, IDE agents). Follow angular.dev "Develop with AI" and its `best-practices.md` rules file.
+
+## Linting & strictness (Angular part)
+Generic tooling (linters per file type, Prettier, hooks, commits, branching, package managers, TS rules) lives in the
+`web-tooling` skill. Angular adds:
+| Files | Angular tools |
+|---|---|
+| TypeScript | angular-eslint + eslint-plugin-rxjs (or rxjs-x) on top of typescript-eslint |
+| HTML templates | angular-eslint template rules + template accessibility rules |
+```ts
+import eslint from '@eslint/js';
+import tseslint from 'typescript-eslint';
+import angular from 'angular-eslint';
+import prettier from 'eslint-config-prettier';
+
+export default tseslint.config(
+  {
+    files: ['**/*.ts'],
+    extends: [
+      eslint.configs.recommended,
+      ...tseslint.configs.recommendedTypeChecked,
+      ...tseslint.configs.stylistic,
+      ...angular.configs.tsRecommended,
+      prettier,
+    ],
+    processor: angular.processInlineTemplates,
+    languageOptions: { parserOptions: { projectService: true } },
+  },
+  {
+    files: ['**/*.html'],
+    extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
+  },
+);
+```
+- Compiler strictness on top of TS `strict`: `strictTemplates`, `strictInjectionParameters`, `strictInputAccessModifiers`
+  in `angularCompilerOptions` (see "Template type checking" above).
+- bun as package manager/script runner works with recent Angular CLI versions — verify for the installed CLI before switching.
+- Angular majors: `ng update` + the update.angular.dev guide, one major at a time.

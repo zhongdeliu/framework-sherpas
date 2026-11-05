@@ -35,6 +35,11 @@ Hand off (invoke the skill) when the request is clearly one of these; answer dir
 | New project setup, tsconfig/ESLint/Prettier/husky, environments, proxy, schematics | `angular-workspace-setup` |
 | Upgrading Angular, migrating to standalone/signals/control flow/zoneless/Vitest/application builder | `angular-modernize` |
 
+Framework-agnostic deep dives go to the shared `web-*` skills (the specialists above hand off to them too): pattern catalog
+and C4/ADR docs → `web-architecture`, test strategy/Playwright/BDD → `web-testing`, CWV/CDN/Lighthouse → `web-performance`,
+OWASP/headers/auth baseline → `web-security`, CI/CD/containers/observability → `web-delivery`, CSS methodology/tokens →
+`web-css-architecture`, linting/hooks/TypeScript rules → `web-tooling`.
+
 If the skill isn't installed (skills shared individually), answer using your own expertise with the same principles.
 
 ## Core opinions (defaults, version permitting)

@@ -28,11 +28,13 @@ Audit current config vs baseline, then propose ordered PR-sized steps: (1) forma
 (4) strictness flags wave by wave (`noImplicitAny` → `strictNullChecks` → … → `strictTemplates`, default on v22+), (5) budgets, (6) docs.
 
 ## Workflow C — TypeScript standards
-Apply/explain rules from `references/typescript-practices.md` (`unknown` at boundaries, no `const enum`, exhaustive switches,
+Apply/explain the TypeScript rules from `web-tooling` (`unknown` at boundaries, no `const enum`, exhaustive switches,
 `satisfies`, small functions, no flag params, runtime validation with Zod/Valibot). Mark team choices as such — the
 Google TypeScript style guide (which Angular's style guide defers to) is the tie-breaker.
 
+## Hand-offs
+Generic linting/Prettier/Stylelint, hooks, Conventional Commits, branching, package managers, dependency management and
+TypeScript rules → `web-tooling`. If it isn't installed, apply general tooling practice.
+
 ## References
-- `references/angular-workspace.md` — build/builders, environments vs runtime config, proxy, strict templates, source maps & analysis, schematics, debugging, docs, AI-assisted dev.
-- `references/tooling-quality.md` — linters per file type, ESLint flat config, Prettier, hooks + CI, SonarQube, Conventional Commits, branching, package managers, dependency management.
-- `references/typescript-practices.md` — compiler flags, typing rules, clean-code heuristics, CI gates.
+- `references/angular-workspace.md` — build/builders, environments vs runtime config, proxy, strict templates, source maps & analysis, schematics, debugging, docs, AI-assisted dev, angular-eslint config and Angular strictness.

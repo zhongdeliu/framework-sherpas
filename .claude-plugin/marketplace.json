@@ -6,6 +6,11 @@
   "description": "Expert buddy skill plugins for frontend frameworks, plus shared web foundations.",
   "plugins": [
     {
+      "name": "web-foundations",
+      "source": "./plugins/web-foundations",
+      "description": "Framework-agnostic web foundations (web-*): architecture docs, testing, performance, security, delivery, CSS architecture, tooling."
+    },
+    {
       "name": "angular-sherpa",
       "source": "./plugins/angular-sherpa",
       "description": "Angular expert buddy skills (angular-*) for enterprise Angular applications."

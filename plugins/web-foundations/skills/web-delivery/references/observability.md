@@ -1,4 +1,4 @@
-# Observability & Monitoring for Angular Platforms
+# Observability & Monitoring for Web Platforms
 
 Monitoring = are predefined signals healthy? Observability = can we explain *why* from logs, metrics, traces?
 Build it in from the start. **OpenTelemetry** as the vendor-neutral standard for all three pillars.
@@ -8,7 +8,7 @@ Client-side (runtime exceptions, failed HTTP, routing errors, flag issues) **and
 - Structured JSON; context: env, service, version, route, trace/correlation id, session id, severity.
 - No secrets, tokens or personal data in logs.
 - stdout/stderr in containers → central store (Loki, Elasticsearch, CloudWatch, Azure Monitor, Cloud Logging).
-- Frontend errors → Sentry / Datadog RUM / App Insights via custom `ErrorHandler`; upload source maps there (not to prod).
+- Frontend errors → Sentry / Datadog RUM / App Insights via the framework's global error handler; upload source maps there (not to prod).
 - nginx `log_format json escape=json '{ "time":"$time_iso8601","status":$status,"request":"$request","request_time":$request_time,"trace":"$http_traceparent" }'`.
 
 ## Metrics
@@ -19,14 +19,10 @@ Client-side (runtime exceptions, failed HTTP, routing errors, flag issues) **and
 - Prometheus scrape (nginx `stub_status` + nginx-prometheus-exporter, or lua module for custom edge metrics); or managed cloud monitoring.
 
 ## Tracing
-- Minimum: correlation id per request via functional interceptor (`X-Correlation-Id` / W3C `traceparent`), join key for logs.
+- Minimum: correlation id per request via an HTTP client interceptor/wrapper (`X-Correlation-Id` / W3C `traceparent`), join key for logs.
 - Full: OpenTelemetry web SDK (document load, fetch/XHR instrumentation, user interactions) → collector → Jaeger / Tempo /
   X-Ray / App Insights / Cloud Trace. Propagate context through gateways and async boundaries; sample (keep errors/slow).
-```ts
-export const correlationInterceptor: HttpInterceptorFn = (req, next) =>
-  next(req.clone({ setHeaders: { 'X-Correlation-Id': crypto.randomUUID() } }));
-```
-(Only attach to your own API origins — don't leak headers to third parties.)
+Only attach it to your own API origins — don't leak headers to third parties.
 
 ## Health checks
 `/live` shallow (process up), `/ready` dependency-aware (can serve), startup probe for slow init. Tune intervals/timeouts;

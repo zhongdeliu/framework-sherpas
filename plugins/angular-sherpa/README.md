@@ -24,8 +24,10 @@ but checks the installed version and adapts.
 | `angular-workspace-setup` | New/hardened workspace: strict TS, ESLint/Prettier/Stylelint, hooks, env config |
 | `angular-modernize` | `ng update`, standalone/control-flow/signals/zoneless/Vitest/application-builder migrations |
 
-Each skill is **self-contained**: its own `SKILL.md` plus a `references/` folder. Skills never reference each
-other's files, so any single skill folder can be shared on its own.
+Each skill holds only the Angular-specific part: its own `SKILL.md` plus a `references/` folder, never another skill's files.
+Framework-agnostic topics (OWASP baseline, CI/CD templates, CWV, Playwright, CSS methodology, TypeScript rules) are handed off by
+name to the `web-*` skills in [`web-foundations`](../web-foundations/README.md), which this plugin declares as a dependency.
+A single skill folder copied on its own still works and falls back to general practice for those topics.
 
 ## Install
 After adding the `framework-sherpas` marketplace (see the [repository README](../../README.md)):

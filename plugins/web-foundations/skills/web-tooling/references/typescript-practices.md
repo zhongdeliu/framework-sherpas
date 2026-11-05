@@ -1,4 +1,4 @@
-# TypeScript Practices (baseline for Angular projects)
+# TypeScript Practices (baseline for web projects)
 
 ## Compiler configuration
 - `strict: true` is non-negotiable for new projects. Also enable:
@@ -7,8 +7,7 @@
 - Legacy codebases: introduce strictness flag by flag, in this order:
   `noImplicitAny` → `strictNullChecks` → `noImplicitThis` → `alwaysStrict` → full `strict`.
   Fix each wave in its own PR.
-- Angular-specific: `strictTemplates`, `strictInjectionParameters`, `strictInputAccessModifiers`
-  in `angularCompilerOptions` (see `angular-workspace.md`).
+- Framework template/compiler strictness comes on top — see the framework skill.
 - Use path aliases (`paths` in tsconfig, e.g. `@app/core/*`, `@shared/*`) instead of deep `../../../` imports.
 
 ## Typing rules

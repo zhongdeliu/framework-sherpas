@@ -1,4 +1,4 @@
-# CI/CD for Angular
+# CI/CD for Web Frontends
 
 ## Terms
 - **Continuous Integration** — every push builds + self-tests on a clean runner; mainline stays green.
@@ -6,7 +6,7 @@
 - **Continuous Deployment** — every green build *does* go to prod automatically.
 - **Continuous Testing** — right tests at the right stage, shift-left (unit) to shift-right (monitoring, prod smoke), judged by business-risk coverage.
 - **Continuous Automation** — infra, security, compliance as code too (GitOps, IaC, policy-as-code).
-Angular prod builds are static assets → no Node runtime needed unless SSR.
+SPA/SSG production builds are static assets → no Node runtime needed unless SSR.
 
 ## Reference pipeline (GitHub Actions)
 ```yaml
@@ -26,7 +26,7 @@ jobs:
         with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
       - run: npm run lint                     # no --fix in CI
-      - run: npx tsc -p tsconfig.spec.json --noEmit   # specs only; app + templates are type-checked by ng build (strictTemplates)
+      - run: npm run typecheck                # tsc --noEmit or the framework's checker
       - run: npm run test -- --coverage       # unit, then integration
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run build                    # build ONCE
@@ -47,7 +47,7 @@ jobs:
 ```
 Order: fastest first (lint/typecheck/unit) → integration → build → E2E/visual → quality gate (Sonar) → package (image/npm) → deploy.
 Jenkins equivalent: declarative `Jenkinsfile` with a Node+browsers Docker agent and the same stages; controller config via JCasC, legacy jobs via Jenkins Job Builder.
-Library release: build lib → `npm publish` from `dist/<lib>` → tag `v<version>` (or semantic-release/release-please).
+Library release: build lib → `npm publish` from the lib's output folder → tag `v<version>` (or semantic-release/release-please).
 
 ### GitHub Actions features to use
 `actions/cache` / setup-node cache · artifacts for reports, coverage, traces · matrix (only where it adds value:
@@ -90,19 +90,19 @@ Cross-browser & mobile emulation via Playwright `projects` (`devices['Pixel …'
 - Governed artifact registry; SemVer; tag ↔ artifact traceability.
 - Track DORA metrics: lead time, deployment frequency, change failure rate, MTTR.
 
-## Delivery artifacts for Angular
-npm library package · static assets (`dist/browser`) to CDN/object storage/static host · container image (nginx or
+## Delivery artifacts
+npm library package · static assets to CDN/object storage/static host · container image (nginx or
 Node for SSR) · micro-frontend remote (remoteEntry / web-component bundle / single-spa) · PWA · Capacitor/Ionic or
 Electron wrapper · archive (zip/tar) for legacy handoff · Helm chart / K8s manifests / GitOps repo entry.
-Deploy options: static host, `ng deploy` builders, CI-driven promotion, container platform with rolling/blue-green/canary.
+Deploy options: static host, framework deploy commands/adapters, CI-driven promotion, container platform with rolling/blue-green/canary.
 
 ## Registries
 `.npmrc` per project: `@my-org:registry=https://npm.pkg.github.com` + `//npm.pkg.github.com/:_authToken=${NPM_TOKEN}`.
 Enterprise: Nexus / Artifactory proxy public npm + host private; Verdaccio lightweight. `npm outdated`, `npm audit` for governance.
 
 ## Feature flags
-Runtime flags (JSON config or flag service, OpenFeature SDK) read by a `FeatureFlagService` → guards (`canMatch`),
-structural directive, service switching. Build-time flags (`environment.ts`) need rebuilds — avoid for rollout control.
+Runtime flags (JSON config or flag service, OpenFeature SDK) read by one flag service → route guards, conditional rendering,
+service switching. Build-time flags (env files baked into the bundle) need rebuilds — avoid for rollout control.
 Every flag gets an owner + removal date; test both states; lint/scan for stale flags.
 
 ## Deployment strategies
@@ -113,7 +113,7 @@ Every flag gets an owner + removal date; test both states; lint/scan for stale f
 | Blue-green | two prod envs, switch traffic | switch back | zero-downtime, fast rollback |
 | Canary | small % of traffic first, widen with confidence | shift traffic back | risk-averse, real-load validation |
 SPA specifics: keep old hashed assets available during rollout (users on old index.html lazy-load old chunks);
-handle `ChunkLoadError` with reload prompt; service worker `SwUpdate` version handling.
+handle chunk-load errors with a reload prompt; handle service-worker version updates.
 
 ## GitOps & continuous automation
 - Git = desired state; app repo + environment-config repo; promote via PRs.

@@ -7,9 +7,9 @@ Each framework plugin has a `*-buddy` entry skill that routes to its specialists
 
 | Plugin | Skills | Status |
 |---|---|---|
-| [`angular-sherpa`](plugins/angular-sherpa/README.md) | 12 `angular-*` skills for enterprise Angular | available |
+| [`web-foundations`](plugins/web-foundations/README.md) | 7 framework-agnostic `web-*` skills (architecture docs, testing, performance, security, delivery, CSS, tooling) | available |
+| [`angular-sherpa`](plugins/angular-sherpa/README.md) | 12 `angular-*` skills for enterprise Angular (depends on `web-foundations`) | available |
 | `astro-sherpa` | 14 `astro-*` skills for Astro 7.x | planned |
-| `web-foundations` | 7 framework-agnostic `web-*` skills (architecture docs, testing, performance, security, delivery, CSS, tooling) | planned |
 
 Plan: [docs/plans/2026-11-04-framework-sherpas.md](docs/plans/2026-11-04-framework-sherpas.md).
 
@@ -34,4 +34,6 @@ docs/plans/                                 design plans
 ## Conventions
 - Skill prefix = framework name (`angular-*`, `astro-*`) or `web-*` for framework-agnostic skills.
 - A skill only reads its own `references/`; no cross-skill file paths.
+- Framework skills keep only the framework-specific part and hand off to `web-*` skills by name, with a fallback to general
+  practice when the `web-*` skill isn't installed. Framework plugins declare `web-foundations` as a dependency.
 - The skills' guidance is the baseline; existing project conventions override it. Official docs win over anything written here.

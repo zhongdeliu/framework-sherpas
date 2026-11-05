@@ -18,14 +18,14 @@ how config differs per environment today (fileReplacements vs runtime config).
    artifact → quality gate → package (image/npm) → deploy → smoke test.
 2. Add concurrency cancel, timeouts, artifacts (reports, traces), failure notifications, least-privilege `permissions`, OIDC to cloud.
 3. Library release: build lib → publish from `dist/<lib>` → tag; Conventional Commits + release automation.
-4. Write the full workflow file for the user's CI system; template in `references/ci-cd-pipelines.md`.
+4. Write the full workflow file for the user's CI system; template in `web-delivery`, Angular specifics in `references/angular-delivery.md`.
 
 ## Workflow B — Containerize & host
 1. Pick hosting model (static+CDN default; containers when you need runtime control/SSR; K8s when the platform exists).
 2. Multi-stage Dockerfile, unprivileged nginx, SPA fallback, cache headers, health endpoint, JSON logs to stdout.
 3. Runtime config: `config.json` generated at container start or served by the platform; Angular loads it via `provideAppInitializer`.
 4. K8s/Helm: hardened securityContext, probes, resources, ingress + TLS, values per env, policy checks.
-Templates: `references/hosting-containers.md`.
+Templates: `web-delivery`; Angular output paths and runtime config in `references/angular-delivery.md`.
 
 ## Workflow C — Release strategy
 Choose rolling/blue-green/canary by risk; define health gates and automatic rollback; keep previous hashed assets available during
@@ -33,13 +33,15 @@ rollout; handle `ChunkLoadError` and service-worker updates; runtime feature fla
 
 ## Workflow D — Observability
 Error tracking with uploaded source maps, RUM (Core Web Vitals), correlation/trace ids from an interceptor, structured logs,
-RED metrics at the edge, SLO-based alerts, dashboards as code. `references/observability.md`.
+RED metrics at the edge, SLO-based alerts, dashboards as code. Practices in `web-delivery`, Angular hooks in `references/angular-delivery.md`.
 
 ## Guardrails
 - Never put secrets in the repo, the image or the bundle; use the CI/platform secret store.
 - Don't push, deploy, or modify shared infrastructure without explicit confirmation.
 
+## Hand-offs
+Pipelines, hosting models, nginx/Docker/K8s templates, deployment strategies, GitOps, IaC and observability → `web-delivery`.
+If it isn't installed, apply general delivery practice.
+
 ## References
-- `references/ci-cd-pipelines.md` — CI/CD terms, GitHub Actions reference pipeline, CI/CD/continuous-testing best practices, artifacts, registries, feature flags, deployment strategies, GitOps.
-- `references/hosting-containers.md` — hosting models, static hosting essentials, nginx config, Dockerfile, image practices, Kubernetes/Helm, IaC, Twelve-Factor, FinOps.
-- `references/observability.md` — logging, metrics, tracing, health checks, alerts, dashboards, practices.
+- `references/angular-delivery.md` — build output, CI typecheck, runtime config, libraries, `ng deploy`, feature flags, chunk/SW release handling, `ErrorHandler` + correlation interceptor.

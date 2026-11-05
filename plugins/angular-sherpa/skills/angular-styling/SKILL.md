@@ -28,9 +28,12 @@ Deliver folder tree, `styles.scss` entry, token file, one example component.
 - A11y → focus-visible styles, contrast, reduced motion, logical properties for RTL.
 
 ## Workflow C — Review styles
-Check against the Do/Don't table in `references/css-practices.md` and the architecture rules in `references/css-architecture.md`;
+Check against the Do/Don't table and architecture rules in `web-css-architecture` plus `references/angular-styling.md`;
 report like angular-review (severity, `file:line`, fix).
 
+## Hand-offs
+Methodologies, global layer structure, tokens/theming, responsive strategies, resilient CSS and the Do/Don't table →
+`web-css-architecture`. If it isn't installed, apply general CSS architecture practice.
+
 ## References
-- `references/css-architecture.md` — methodologies, styling patterns, global structure, responsive strategies, media, perceived responsiveness, resilient CSS.
-- `references/css-practices.md` — three pillars, Sass rules, Do/Don't table, UX & design-system practices.
+- `references/angular-styling.md` — encapsulation, `::ng-deep` alternatives, `angular.json` style config, Angular helpers (CDK, `NgOptimizedImage`, `@defer` states, `animate.*`).

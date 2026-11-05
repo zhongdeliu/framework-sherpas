@@ -3,8 +3,8 @@
 ## Linters per file type
 | Files | Tools | Scripts |
 |---|---|---|
-| TypeScript | ESLint + typescript-eslint + angular-eslint + eslint-plugin-rxjs (or rxjs-x), Prettier | `lint:ts`, `lint:ts:fix` |
-| HTML templates | angular-eslint template rules, Prettier (HTMLHint optional) | `lint:html` |
+| TypeScript | ESLint + typescript-eslint + the framework's ESLint plugin, Prettier | `lint:ts`, `lint:ts:fix` |
+| Templates / components | the framework's template lint rules (incl. a11y), Prettier (+ framework Prettier plugin) | `lint:html` |
 | (S)CSS | Stylelint + stylelint-config-standard(-scss), Prettier | `lint:css`, `lint:css:fix` |
 | Tests | eslint-plugin-jest / vitest, eslint-plugin-playwright | part of `lint:ts` |
 | Gherkin | gherkin-lint, prettier-plugin-gherkin | `lint:gherkin` |
@@ -17,7 +17,6 @@ EditorConfig becomes optional. Reviews should never discuss formatting.
 ```ts
 import eslint from '@eslint/js';
 import tseslint from 'typescript-eslint';
-import angular from 'angular-eslint';
 import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
@@ -27,16 +26,11 @@ export default tseslint.config(
       eslint.configs.recommended,
       ...tseslint.configs.recommendedTypeChecked,
       ...tseslint.configs.stylistic,
-      ...angular.configs.tsRecommended,
       prettier,
     ],
-    processor: angular.processInlineTemplates,
     languageOptions: { parserOptions: { projectService: true } },
   },
-  {
-    files: ['**/*.html'],
-    extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
-  },
+  // + the framework plugin's recommended + template/a11y configs (see the framework skill)
 );
 ```
 Prettier baseline: `{ "endOfLine": "lf", "printWidth": 120, "singleQuote": true, "trailingComma": "all" }`.
@@ -74,12 +68,12 @@ Whatever the strategy: squash a user story into one meaningful commit before mer
 | Yarn (berry) | yarn.lock | `yarn install --immutable` |
 | pnpm | pnpm-lock.yaml | `pnpm install --frozen-lockfile` |
 Exactly one lockfile committed, one package manager per repo. pnpm's strict isolation catches undeclared deps.
-bun works as package manager/script runner with recent Angular CLI versions — verify support for the installed CLI before switching.
+bun works as package manager/script runner for most current toolchains — verify the framework CLI supports it before switching.
 
 ## Dependency management tasks
 - Choose libraries by maturity, maintenance activity, license, ecosystem fit.
 - `dependencies` vs `devDependencies` with intent; remove unused deps (attack surface + bundle).
-- Planned upgrade cadence (not ad hoc); Angular majors via `ng update` + update.angular.dev guide.
+- Planned upgrade cadence (not ad hoc); framework majors via their upgrade tool and official guide.
 - Validate upgrades with lint + tests + production build before merge.
 - Track deprecations; generate SBOM (CycloneDX: `cyclonedx-npm --output-file dist/sbom.json`),
   ingest into Dependency-Track for governance.

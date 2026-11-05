@@ -15,12 +15,12 @@ which device class.
 ## Workflow A — Diagnose
 1. **Get numbers**: field data if available (RUM/CrUX), else lab: Lighthouse (mobile profile) on a **production build**, DevTools
    Performance trace with 4× CPU + network throttling. If you can't run tools, give the user exact steps to capture them.
-2. Map symptom → likely cause with the diagnosis table in `references/metrics-and-patterns.md`.
+2. Map symptom → likely cause with the diagnosis map in `web-performance`; Angular causes in `references/angular-performance.md`.
 3. For runtime issues: Angular DevTools Profiler → components with frequent/expensive CD → template expressions, list identity,
-   derived state, handlers (`references/testing-profiling.md`).
+   derived state, handlers (`references/angular-performance.md`).
 4. For load issues: bundle analysis (`ng build --stats-json` + esbuild-visualizer/source-map-explorer), initial vs lazy chunks,
    eager heavy deps, LCP element priority, render-blocking CSS/fonts, request waterfalls.
-5. For delivery issues: check cache headers, compression, HTTP/2-3, CDN, CORS preflights, SPA fallback (`references/server-delivery.md`).
+5. For delivery issues: check cache headers, compression, HTTP/2-3, CDN, CORS preflights, SPA fallback (`web-performance`).
 
 ## Workflow B — Fix (prioritized)
 Order by impact/effort; typical wins:
@@ -34,10 +34,11 @@ Show code/config diffs; state expected metric impact and how to verify.
 
 ## Workflow C — Guard against regressions
 Budgets in `angular.json`, Lighthouse CI assertions on critical routes (separate mobile/desktop thresholds), nightly WebPageTest/k6
-for SSR/API, RUM with p75 CWV alerts. Templates in `references/testing-profiling.md`.
+for SSR/API, RUM with p75 CWV alerts. Templates in `web-performance`.
+
+## Hand-offs
+CWV targets, symptom → cause map, loading patterns, server/CDN delivery, Lighthouse CI/WebPageTest/k6 and the DevTools
+workflow → `web-performance`. If it isn't installed, apply general performance practice.
 
 ## References
-- `references/metrics-and-patterns.md` — CWV targets, metrics, symptom→cause table, loading patterns (PRPL, preload/prefetch, third parties), event loop, media/fonts.
-- `references/angular-performance.md` — change detection, zoneless, lifecycle, lists/templates, lazy loading, budgets, workers, rendering, caching, checklist.
-- `references/server-delivery.md` — fallback routes, cache headers, CDN, compression, HTTP/2-3/TLS, CORS preflights, SSR scaling, API latency.
-- `references/testing-profiling.md` — Lighthouse CI, WebPageTest, k6, testing practices, DevTools/Angular DevTools workflow, Node SSR profiling.
+- `references/angular-performance.md` — change detection, zoneless, lifecycle, lists/templates, lazy loading, budgets, workers, rendering, caching, Angular CWV causes, Angular DevTools, service-worker caching, checklist.

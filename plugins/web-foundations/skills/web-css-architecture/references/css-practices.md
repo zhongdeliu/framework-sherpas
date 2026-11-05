@@ -5,8 +5,8 @@
 2. **Orchestration** – a methodology/architecture that organizes blocks hierarchically (ITCSS, BEM, SMACSS…).
 3. **Engineering principles** – SRP, DRY, open/closed applied to styles; that is what makes CSS solid.
 
-## Sass in Angular
-- SCSS is the default syntax (valid CSS is valid SCSS).
+## Sass
+- SCSS is the usual syntax (valid CSS is valid SCSS). Plain CSS with native nesting, layers and custom properties is often enough.
 - Use the module system `@use` / `@forward`; legacy `@import` is deprecated.
 - Keep nesting ≤ 3 levels. Avoid `&-suffix` concatenation (breaks source search for full class names).
 
@@ -40,17 +40,15 @@
 | Inline styles | Stylesheets / bindings to classes |
 | Same key selector styled in many places | One source of truth per class |
 | Shorthand that silently resets props | Longhand when precision matters |
-| `::ng-deep` everywhere | Component APIs, CSS custom properties, `:host` context |
+| Piercing component styles from outside (`::ng-deep`, `:global` sprawl) | Component APIs, CSS custom properties, host/context selectors |
 
 ## UX & design system practices
 - Start from user goals; define critical tasks, context and failure risks (lost session → form persistence, guards).
-- Consistency via a design system: tokens, component library, style guide, pattern library.
-  Angular Material (Material Design) or Angular CDK primitives for a custom design system.
+- Consistency via a design system: tokens, component library, style guide, pattern library; headless primitives for a custom design system.
 - **Design all states**: loading, empty, error, offline, partial, disabled, permission-denied.
-  `@defer` with `@placeholder` / `@loading` / `@error` structures this in templates.
 - Accessibility by default: semantic HTML, keyboard nav, focus visible, contrast, labels; WCAG as baseline.
-  CDK a11y: `FocusTrap`, `LiveAnnouncer`, `FocusMonitor`. Lighthouse + axe in CI.
+  Focus trapping and live announcements from a tested library. Lighthouse + axe in CI.
 - Reduce cognitive load: progressive disclosure, multi-step forms, clear microcopy.
 - Immediate feedback: show progress within ~100 ms, prevent duplicate submits, actionable errors.
-- Test under real conditions: slow network throttling, 200 % zoom, large datasets (CDK virtual scroll), assistive tech.
+- Test under real conditions: slow network throttling, 200 % zoom, large datasets (virtual scroll), assistive tech.
 - Measure (CWV, funnels, error logs, usability sessions) and iterate; treat changes as hypotheses.

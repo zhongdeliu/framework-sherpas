@@ -1,4 +1,4 @@
-# Hosting, Infrastructure & Containers for Angular
+# Hosting, Infrastructure & Containers for Web Frontends
 
 ## Hosting models
 | Model | Examples | When |
@@ -12,7 +12,7 @@ Cloud model: public (default), private (compliance/residency), hybrid (CDN front
 - SPA fallback: unknown routes → `index.html` with **200** (CloudFront custom error responses for 403/404,
   `staticwebapp.config.json` `navigationFallback`, Firebase `rewrites`).
 - Caching: hashed assets `Cache-Control: public, max-age=31536000, immutable`; `index.html` (and
-  `ngsw.json`, runtime config) `no-cache`.
+  service-worker files, runtime config) `no-cache`.
 - TLS + custom domain; CDN invalidation of `index.html` as part of deploy; explicit cache keys/TTLs per content type.
 - SRI for third-party CDN resources.
 
@@ -35,7 +35,7 @@ server {
   }
   location = /health { access_log off; default_type application/json; return 200 '{"status":"UP"}'; }
   location = /metrics { access_log off; stub_status; allow 10.0.0.0/8; deny all; }   # scrape via nginx-prometheus-exporter
-  # gzip/brotli, security headers: see angular-security / angular-performance references
+  # gzip/brotli, security headers: see the web-security / web-performance skills
 }
 ```
 
@@ -51,7 +51,7 @@ RUN npm run build -- --configuration production
 FROM nginxinc/nginx-unprivileged:1.27-alpine
 LABEL org.opencontainers.image.source="https://github.com/org/app"
 COPY config/nginx/default.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/dist/<app>/browser /usr/share/nginx/html
+COPY --from=build /app/dist /usr/share/nginx/html     # adjust to the framework's output dir
 EXPOSE 8080
 HEALTHCHECK CMD wget -qO- http://localhost:8080/health || exit 1
 ```

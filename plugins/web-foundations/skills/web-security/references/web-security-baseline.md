@@ -5,18 +5,18 @@ validate in production (logs, alerts, assessments). Vocabulary: OWASP Top 10, **
 Cheat Sheet Series, API Security Top 10, MDN, web.dev.
 
 ## OWASP Top 10:2025 → frontend-relevant controls
-| Category | What to check in Angular platforms |
+| Category | What to check in web frontends |
 |---|---|
 | A01 Broken Access Control | server-side authz incl. object-level; guards only UX; no hidden-but-callable admin APIs; open redirects |
 | A02 Security Misconfiguration | CSP/HSTS/headers, CORS, exposed source maps, debug/admin endpoints, container defaults, CDN/proxy rules |
 | A03 Software Supply Chain Failures | lockfile, audit, Dependabot/Renovate, SBOM, provenance, scoped registries (dependency confusion, typosquatting), pinned CI actions, postinstall review |
 | A04 Cryptographic Failures | TLS everywhere, no secrets in bundles, Web Crypto only for client-side needs, no home-made crypto |
-| A05 Injection | XSS sinks (`innerHTML`, `bypassSecurityTrust*`, DOM APIs), template injection, URL injection |
+| A05 Injection | XSS sinks (`innerHTML`-style DOM APIs, framework sanitizer bypasses, raw-HTML directives), template injection, URL injection |
 | A06 Insecure Design | threat model trust boundaries (browser, BFF, APIs, workers, postMessage, third-party scripts) |
 | A07 Authentication Failures | OIDC + PKCE, token storage, session timeouts, MFA/WebAuthn for privileged users |
-| A08 Software/Data Integrity Failures | SRI, signed artifacts/images, CI integrity, service-worker update integrity, TransferState integrity |
+| A08 Software/Data Integrity Failures | SRI, signed artifacts/images, CI integrity, service-worker update integrity, SSR state-transfer integrity |
 | A09 Security Logging & Alerting Failures | security events logged centrally, no tokens/PII in logs, alerting wired |
-| A10 Mishandling of Exceptional Conditions | global `ErrorHandler`, no stack traces/internal details shown to users, fail-closed behavior on authz errors |
+| A10 Mishandling of Exceptional Conditions | global error handler, no stack traces/internal details shown to users, fail-closed behavior on authz errors |
 
 ## Best practices (checklist)
 Identity & access
@@ -49,7 +49,7 @@ Process
 - Incident response plan with exercises; recurring risk assessments; compliance mapping (ISO 27001, GDPR, NIST); training.
 
 ## Dependency security & governance
-- Regular update cadence; emergency CVE runbook; don't run old/forked Angular versions.
+- Regular update cadence; emergency CVE runbook; don't run old/forked framework versions.
 - Commit exactly one lockfile; `npm ci` in CI; `npm audit --omit=dev` gate (triage by exploitability).
 - Minimal dependencies; prefer maintained libs with security policies; remove unused.
 - Review postinstall scripts and provenance (`npm audit signatures`, Socket).

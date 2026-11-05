@@ -5,5 +5,16 @@
   "author": {
     "name": "Zhongde Liu"
   },
-  "keywords": ["angular", "frontend", "architecture", "code-review", "testing", "performance", "security"]
+  "keywords": [
+    "angular",
+    "frontend",
+    "architecture",
+    "code-review",
+    "testing",
+    "performance",
+    "security"
+  ],
+  "dependencies": [
+    "web-foundations"
+  ]
 }

@@ -62,3 +62,24 @@ streams across components, paginate + virtualize, optimistic updates for low-ris
 OnPush everywhere · zoneless or `runOutsideAngular` for hot events · signals/computed over template methods · `track` by id ·
 virtual scroll · `@defer` non-critical · lazy routes + sensible preloading · budgets enforced · no leaks (teardown) ·
 `NgOptimizedImage` · SSR/SSG + hydration where LCP/SEO matter · no duplicate HTTP calls · Web Worker for > 50 ms CPU tasks.
+
+## Angular causes behind Core Web Vitals
+CWV targets, the symptom → cause map and loading patterns live in the `web-performance` skill. Angular-specific causes:
+| Metric | Typical Angular causes |
+|---|---|
+| **LCP** | big initial bundle, CSR-only public pages, LCP image without `NgOptimizedImage priority`, resolver/API waterfalls |
+| **INP** | default (eager) CD on big trees, template method calls, heavy handlers, zone-triggered CD storms |
+| **CLS** | `@defer` placeholders with the wrong size, images without dimensions, late banners |
+Angular tools for the generic patterns: route-level `loadComponent`/`loadChildren`; `@defer (on viewport)` for import on
+visibility; `@defer (on interaction; prefetch on hover)` for import on interaction; `NgOptimizedImage` (`ngSrc`, `priority`,
+required width/height, CDN loaders) for media.
+
+## Profiling with Angular DevTools
+Generic workflow (production build, Performance panel, one fix at a time) is in `web-performance`. Angular DevTools panels:
+**Profiler** (CD cycles, costly components), **Components** (state, signals, inputs), **Injector Tree** (duplicate service
+instances, provider scope), **Router Tree** (lazy boundaries, guard/resolver waterfalls). Angular budgets in `angular.json`
+are the PR-level bundle gate next to Lighthouse CI.
+
+## Service worker caching (Angular)
+Serve `ngsw.json` and `ngsw-worker.js` with `no-cache`; make sure an nginx `json` extension rule doesn't catch `ngsw.json`.
+Share streams with `shareReplay({ bufferSize: 1, refCount: true })` to kill duplicate GETs.

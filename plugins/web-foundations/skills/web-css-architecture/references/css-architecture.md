@@ -1,4 +1,4 @@
-# CSS Architecture for Angular
+# CSS Architecture for Web Frontends
 
 Without explicit architecture, teams drift into specificity wars, duplicated rules and fragile overrides.
 Architecture = naming + selector strategy + component boundaries + tokens + responsive behavior + tooling.
@@ -12,14 +12,14 @@ Architecture = naming + selector strategy + component boundaries + tokens + resp
 | OOCSS | separate structure from skin, container from content | reusable visual objects |
 | SUITCSS | `ComponentName`, `ComponentName--modifier`, `ComponentName-descendant` | component libraries |
 | CUBE CSS | Composition, Utility, Block, Exception; low specificity | modern token/utility-heavy systems |
-Angular's emulated encapsulation already scopes component styles. With `ViewEncapsulation.None` (or global
-styles) a strict methodology is **mandatory**.
+If the framework scopes component styles (Angular emulated encapsulation, Vue/Svelte/Astro scoped styles, CSS Modules), naming
+matters less inside components. For global or unscoped styles a strict methodology is **mandatory**.
 
-## Styling patterns in Angular
+## Styling patterns
 - **Component-scoped styles** (natural default) + **global tokens/primitives**.
 - **Utility-first** (Tailwind) is viable — pair with tokens and conventions; avoid mixing ad hoc utilities and BEM randomly.
-- CSS Modules / styled-components / CSS-in-JS: not idiomatic in Angular (encapsulation covers scoping).
-- Theming via CSS custom properties exposed by components (`--card-padding`) instead of `::ng-deep` overrides.
+- CSS Modules / CSS-in-JS: idiomatic in some frameworks, redundant where the framework already scopes styles.
+- Theming via CSS custom properties exposed by components (`--card-padding`) instead of piercing overrides from outside.
 - Native cascade layers (`@layer reset, tokens, base, layout, components, utilities, overrides;`) to control precedence.
 
 ## Global style structure
@@ -34,8 +34,8 @@ src/styles/            (or src/assets/styles/)
   styles.scss                                            (entry)
 ```
 Import order: **tokens → utilities → base → layouts → themes → vendor**. `_partials` via `@use`/`@forward`.
-Only create the folders you need. Component styles live next to components (`user-profile.scss`, or `*.component.scss` in suffix-style repos).
-Configure `stylePreprocessorOptions.includePaths` in `angular.json` so components can `@use 'tokens'`.
+Only create the folders you need. Component styles live next to components. Configure the build's Sass load paths so
+components can `@use 'tokens'`.
 
 ## Responsive strategies
 | Strategy | Mechanism |
@@ -44,7 +44,7 @@ Configure `stylePreprocessorOptions.includePaths` in `angular.json` so component
 | Adaptive | distinct fixed layouts snapping at breakpoints |
 | Fluid | relative units + `clamp()`/`calc()`, no breakpoints (great for type scales) |
 | Container queries | component adapts to its container — best fit for component architecture |
-Tools: Grid, Flexbox, container queries, CDK `BreakpointObserver` for behavior changes in TS.
+Tools: Grid, Flexbox, container queries; JS breakpoint observers only for behavior changes, never for layout.
 
 ### Mobile first
 Base styles for small screens, enhance with `min-width` queries. Simple hierarchy, scan-friendly content,
@@ -52,11 +52,11 @@ touch-first (no hover-only interactions), large tap targets (≥ 44–48 px), op
 
 ### Responsive media
 `srcset` + `sizes`; `<picture>` for art direction; AVIF/WebP with fallback; `loading="lazy"` + `decoding="async"`
-off-screen; always set `width`/`height` or `aspect-ratio` (CLS). In Angular use `NgOptimizedImage`
-(`ngSrc`, `priority` for LCP image, automatic srcset, loader for CDNs).
+off-screen; always set `width`/`height` or `aspect-ratio` (CLS). Prefer the framework's image component (priority for the
+LCP image, automatic srcset, CDN loaders).
 
 ## Perceived responsiveness
-Skeleton screens · optimistic updates with rollback · virtualization (CDK virtual scroll) · stale-while-revalidate ·
+Skeleton screens · optimistic updates with rollback · virtualization (virtual scroll) · stale-while-revalidate ·
 prefetch likely next routes/data · section-level loading states (not page-blocking spinners) · reserve space for
 async content/images/fonts.
 
@@ -67,5 +67,4 @@ async content/images/fonts.
   `min-`/`max-width`; images with fallback bg + `object-fit`; components tolerate missing optional fields, empty
   states and ~30–40 % longer translated strings; test at 200 % zoom.
 - **Feature queries**: `@supports (container-type: inline-size) { … }` with a working baseline.
-- **Motion**: CSS-first animations; `@media (prefers-reduced-motion: reduce)` keeps meaning without motion.
-  Angular is moving toward native CSS animations (`animate.enter`/`animate.leave`) over `@angular/animations`.
+- **Motion**: CSS-first animations (incl. View Transitions); `@media (prefers-reduced-motion: reduce)` keeps meaning without motion.
