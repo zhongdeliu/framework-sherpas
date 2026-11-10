@@ -6,6 +6,9 @@ Run against changed files (review) or `src/` / `projects/` / `libs/` (audit). Ex
 **Shell hygiene:** always quote globs and patterns (`-g '!*.spec.ts'`, `-g '*.html'`) — unquoted, zsh/bash may expand or
 reject them and the probe silently reports 0. Treat a surprising 0 as a probe failure until a known hit confirms it.
 Most probes should exclude specs (`-g '!*.spec.ts'`) unless the probe is about tests.
+**Table escaping:** `\|` in the table is only the Markdown escape for `|` — type a plain `|` in the real command
+(in a ripgrep regex `\|` matches a literal pipe, so a verbatim copy silently finds nothing). No `rg`? Use `git grep -nE`
+with the same regex.
 
 | Probe | Pattern (ripgrep) | Why it matters | Rule |
 |---|---|---|---|
