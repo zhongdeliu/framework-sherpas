@@ -15,9 +15,9 @@ checks the installed version and adapts. Experimental flags are always labelled 
 | `astro-islands` | Client directives, framework choice, props/slots, shared state, server islands | available |
 | `astro-content` | Content collections, loaders, live collections, Markdown/MDX, CMS, SEO basics | available |
 | `astro-server` | Adapters, endpoints, actions, middleware, `src/fetch.ts`, sessions, `astro:env`, route caching | available |
-| `astro-review` | PR/diff review with rule IDs | planned |
-| `astro-audit` | Whole-repo audit, scorecard, roadmap | planned |
-| `astro-testing` | Vitest, Container API, Playwright against preview | planned |
+| `astro-review` | PR/diff review with rule IDs | available |
+| `astro-audit` | Whole-repo audit, scorecard, roadmap | available |
+| `astro-testing` | Vitest, Container API, Playwright against preview | available |
 | `astro-performance` | JS budget, images/fonts, build performance | planned |
 | `astro-security` | `set:html`, CSP, actions/endpoint security, secrets | planned |
 | `astro-delivery` | Hosting, adapters in production, CI, CDN caching | planned |
@@ -39,6 +39,8 @@ claude mcp add --transport http astro-docs https://mcp.docs.astro.build/mcp
 ```
 
 ## Maintenance notes
+- `astro-review` and `astro-audit` share `astro-best-practices.md` and `red-flag-probes.md` (deliberate copies — update both).
+  Re-run the probes against `fixtures/astro/flawed-ssr` after editing them (see its `EXPECTED.md`).
 - `version-matrix.md` (astro-buddy, later also astro-modernize) changes with every Astro minor — review it after each release post
   on astro.build/blog and after every major's upgrade guide.
 - Keep references as short checklists and decision tables in our own words; when official Astro guidance changes,

@@ -1,0 +1,9 @@
+---
+export const prerender = false;
+import { getLiveEntry } from 'astro:content';
+const user = Astro.locals.user;
+Astro.cache.set({ maxAge: 600, tags: ['account'] });
+const { entry } = await getLiveEntry('profiles', { id: user.id });
+---
+<h1>Welcome {user.name}</h1>
+<p>{entry.data.bio}</p>

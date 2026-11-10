@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import Counter from '../components/Counter.tsx';
+import Logo from '../components/Logo.tsx';
+const posts = await Astro.glob('../content/blog/*.md');
+---
+<Base title="Home">
+  <Logo client:load />
+  <Counter client:only onIncrement={() => console.log('inc')} />
+  <Banner html={Astro.url.searchParams.get('msg')} color="red" />
+  {posts.map((p) => <p>{p.frontmatter.title}</p>)}
+</Base>

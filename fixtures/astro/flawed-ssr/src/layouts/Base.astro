@@ -1,0 +1,11 @@
+---
+import { ViewTransitions } from 'astro:transitions';
+const { title } = Astro.props;
+---
+<html>
+  <head><title>{title}</title><ViewTransitions /></head>
+  <body><slot /></body>
+</html>
+<style is:global>
+  body { margin: 0; }
+</style>

@@ -1,0 +1,12 @@
+---
+import { ClientRouter } from 'astro:transitions';
+---
+<html lang="en">
+  <head><ClientRouter /></head>
+  <body>
+    <slot />
+    <script>
+      document.addEventListener('DOMContentLoaded', () => console.log('ready'));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+---
+const { html, color } = Astro.props;
+if (!html) return Astro.redirect('/');
+---
+<div set:html={html} />
+<img src="/banner.png" />
+<script define:vars={{ color }}>
+  document.body.style.background = color;
+</script>

@@ -1,0 +1,13 @@
+{
+  "name": "flawed-ssr-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
+  "dependencies": {
+    "astro": "^7.4.0",
+    "@astrojs/react": "^7.1.0",
+    "@astrojs/tailwind": "^6.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

@@ -15,7 +15,8 @@ If a workspace is available, check quickly (don't over-explore):
    `env.schema`, `markdown.processor`, `i18n`, `image`, `prefetch`.
 3. Reserved/convention files: `src/content.config.ts` (or legacy `src/content/config.ts`), `src/live.config.ts`, `src/fetch.ts`,
    `src/middleware.ts`, `src/actions/index.ts`, `src/env.d.ts`.
-4. Existing conventions in a couple of representative `.astro` files (props typing, script/style placement, island directives).
+4. Existing conventions in a couple of representative `.astro` files (props typing, script/style placement, island directives),
+   and `AGENTS.md` if present (official templates ship one: background dev server + docs links) — treat it as project conventions.
 Adapt to the installed version using `references/version-matrix.md`. **Project conventions override these defaults** — flag
 inconsistency or real risk, not taste. When an API detail matters, verify it with the Astro Docs MCP server
 (`https://mcp.docs.astro.build/mcp`) if connected, else docs.astro.build.
