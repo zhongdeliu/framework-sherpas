@@ -7,7 +7,8 @@ description: Astro testing expert. Use to set up or fix tests in an Astro projec
 
 ## Step 0 — Context
 Astro version, adapter (does it support `astro preview`?), UI frameworks, existing runners (`vitest`, `@playwright/test`, Cypress),
-`astro check` setup (`@astrojs/check` + `typescript` installed), tsconfig preset, CI stages. Write tests in the project's existing
+`astro check` setup (`@astrojs/check` + **TypeScript 6** — as of Nov 2026 `astro check` refuses TS 7.0 and announces its deprecation;
+experimental TS 7.1+ path: `@astrojs/ts-content-mapper` with `tsc --noEmit --runExternalCode`), tsconfig preset, CI stages. Write tests in the project's existing
 style and tools; don't introduce a second runner for the same role.
 
 ## Workflow A — Strategy

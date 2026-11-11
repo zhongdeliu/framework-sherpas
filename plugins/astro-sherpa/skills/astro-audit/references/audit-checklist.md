@@ -44,7 +44,7 @@ an SPA framework would serve the logged-in area better (say so as a strategic fi
 - [ ] Decisions documented (ADRs), especially rendering and hosting.
 
 ## 2. Code quality & tooling
-- [ ] Strict tsconfig preset; `astro check` clean and in CI.
+- [ ] Strict tsconfig preset; `astro check` clean and in CI (TypeScript 6 pinned for it, or the TS 7.1+ content mapper).
 - [ ] ESLint (`eslint-plugin-astro`) + Prettier (`prettier-plugin-astro`); hooks + CI enforce them.
 - [ ] Props typed; consistent component anatomy; no deep relative imports; low `any`.
 - [ ] Valid HTML (7.x compiler); no reliance on old whitespace behavior.

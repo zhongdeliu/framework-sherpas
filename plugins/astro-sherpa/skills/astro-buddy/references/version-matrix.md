@@ -3,7 +3,7 @@
 Use to tailor advice to the installed version (`astro` in package.json / lockfile, or `node_modules/astro/package.json`).
 Astro ships a minor roughly every 4–6 weeks and two majors landed in 2026, so confirm details against docs.astro.build
 (or the Astro Docs MCP server) when they matter. Experimental flags can change in minor and patch releases.
-Last checked against astro.build release posts and docs.astro.build: v7.4 (November 2026).
+Last checked against astro.build release posts, docs.astro.build and a fresh 7.4.10 project: November 2026.
 
 | Version | Notable capabilities (exp = experimental flag) |
 |---|---|
@@ -19,7 +19,7 @@ Last checked against astro.build release posts and docs.astro.build: v7.4 (Novem
 | 7.1 | CSP `*-elem`/`*-attr` directives; `glob({ deferRender })`; `paginate({ format })`; `astro dev --ignore-lock`. exp: `collectionStorage` |
 | 7.2 | `session: false`; `astro preview --background`. exp: `incrementalBuild` (`cacheKey` from `getStaticPaths()`) |
 | 7.3 | Logger passed to image services and cache providers; Cloudflare `finalize()`/`cf` helpers |
-| 7.4 | `astro build --timings`; separate build/runtime image services; `notFound()` from `astro/fetch` and `astro/hono`; font providers' `getFontProperties()`; Node ≥ 22.22. exp: `parallelPrerender`, `redirectPage` |
+| 7.4 | `astro build --timings`; separate build/runtime image services; `notFound()` from `astro/fetch` and `astro/hono`; font providers' `getFontProperties()`; Node floor raised (7.4.0 post: 22.22; current 7.4.x engines/install docs: ≥ 22.23.4). exp: `parallelPrerender`, `redirectPage` |
 
 Still experimental in 7.x: `incrementalBuild`, `parallelPrerender`, `redirectPage`, `collectionStorage`, `svgOptimizer`,
 `clientPrerender`, `contentIntellisense`, `chromeDevtoolsWorkspace`, CDN cache providers. Never present them as stable.
@@ -40,9 +40,15 @@ Still experimental in 7.x: `incrementalBuild`, `parallelPrerender`, `redirectPag
 | `@astrojs/prefetch` | built-in `prefetch` config + `data-astro-prefetch` |
 | graduated `experimental.*` keys (`rustCompiler`, `queuedRendering`, `advancedRouting`, `cache`, `routeRules`, `logger`, `csp`, `fonts`, `liveContentCollections`, `sessions`) | remove the flag; use the top-level config where one exists |
 
+## Toolchain notes (observed November 2026)
+- `astro check` (`@astrojs/check` 0.9.x) refuses TypeScript 7.0 and announces its own deprecation — keep TypeScript 6 for it.
+  Experimental TS 7.1+ path: `@astrojs/ts-content-mapper` (`contentMappers` in tsconfig, `tsc --noEmit --runExternalCode`).
+- `eslint-plugin-astro` 3.x needs ESLint 10 (flat config, ESM-only).
+- Official templates ship an `AGENTS.md`.
+
 ## Support policy
 - The current major is supported; the Core team backports **security fixes only** to one previous major. On 7.x that means 6.x
   gets security fixes and 5.x and older are unsupported.
-- Astro supports Node's Active and Maintenance LTS lines; Node minimums move only in Astro majors (7.4 raised the floor to 22.22
-  within 22.x — check `engines` in `node_modules/astro/package.json`).
+- Astro supports Node's Active and Maintenance LTS lines (even majors only); 7.x patch releases raised the 22.x floor —
+  check `engines` in `node_modules/astro/package.json`.
 - Upgrade with `npx @astrojs/upgrade` (also `pnpm dlx` / `yarn dlx`), one major at a time, following docs.astro.build/en/guides/upgrade-to/v<N>/.

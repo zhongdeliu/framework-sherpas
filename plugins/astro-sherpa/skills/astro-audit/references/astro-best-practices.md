@@ -98,7 +98,7 @@ project's installed Astro version.
 ## Testing, accessibility & config (AS-TEST, AS-A11Y, AS-CFG)
 | ID | Rule | Sev |
 |---|---|---|
-| TEST-01 | `astro check` runs in CI | major |
+| TEST-01 | `astro check` runs in CI (with TypeScript 6 — it refuses TS 7.0 as of Nov 2026; TS 7.1+ path: experimental `@astrojs/ts-content-mapper`) | major |
 | TEST-02 | Unit tests use `getViteConfig()`; `.astro` components tested via the Container API (experimental) or E2E | minor |
 | TEST-03 | E2E runs against `astro build` + `astro preview`, not the dev server | minor |
 | TEST-04 | Changed behavior has tests; no `.only`/`.skip` left behind | major |

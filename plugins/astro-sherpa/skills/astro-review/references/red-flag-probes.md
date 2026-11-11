@@ -20,6 +20,7 @@ lookaheads (`-P`) need `git grep -P` or `grep -P`.
 | Legacy content config | `ls src/content/config.ts src/content/config.js 2>/dev/null` | legacy collections removed in 6.0 | CNT-02 |
 | Legacy entry API | `rg -n '\.render\(\)\|\bentry\.slug\b' src` and `rg -n "type:\s*['\"](content\|data)['\"]" src/content*` | pre-Content-Layer patterns | CNT-02 |
 | Zod from old module | `rg -n "from ['\"]astro:(content\|schema)['\"]" src \| rg '\bz\b'` | use `astro/zod` | CNT-03 |
+| Zod 3 string formats | `rg -n 'z\.string\(\)\.(email\|url\|uuid\|datetime\|ip)\(' src` | deprecated in Zod 4 (6.0+), never warns | CNT-03 |
 | Hybrid output | `rg -n "output:\s*['\"]hybrid" astro.config.*` | removed in 5.0 | RND-07 |
 | Removed transition constants | `rg -n 'TRANSITION_[A-Z_]+' src` | removed in 7.0 | RND-07 |
 | Removed DB integration | `rg -n '@astrojs/db\|astro:db' package.json astro.config.* src` | removed in 7.0 | RND-07 |
@@ -58,7 +59,7 @@ lookaheads (`-P`) need `git grep -P` or `grep -P`.
 | Deep relative imports | `rg -n "from ['\"](\.\./){3,}" src` | missing path aliases | CFG-01 |
 
 Not greppable — use the tools instead: unclosed/invalid HTML (CMP-03) → `astro build` (7.x errors) or `astro check`;
-type errors → `astro check`; whitespace changes from `compressHTML: 'jsx'` (CMP-04) → visual diff of key pages.
+type errors → `astro check` (needs TypeScript 6 — it refuses TS 7.0); whitespace changes from `compressHTML: 'jsx'` (CMP-04) → visual diff of key pages.
 
 ## Script probes
 **Islands per file** (lead for PERF-01/ISL-06 — compare with what the page needs):

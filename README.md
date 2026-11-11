@@ -9,7 +9,7 @@ Each framework plugin has a `*-buddy` entry skill that routes to its specialists
 |---|---|---|
 | [`web-foundations`](plugins/web-foundations/README.md) | 7 framework-agnostic `web-*` skills (architecture docs, testing, performance, security, delivery, CSS, tooling) | available |
 | [`angular-sherpa`](plugins/angular-sherpa/README.md) | 12 `angular-*` skills for enterprise Angular (depends on `web-foundations`) | available |
-| [`astro-sherpa`](plugins/astro-sherpa/README.md) | `astro-*` skills for Astro 7.x (depends on `web-foundations`) | 8 of 14 available (buddy, architect, islands, content, server, review, audit, testing) |
+| [`astro-sherpa`](plugins/astro-sherpa/README.md) | 14 `astro-*` skills for Astro 7.x (depends on `web-foundations`) | available (14 skills) |
 
 Plan: [docs/plans/2026-11-04-framework-sherpas.md](docs/plans/2026-11-04-framework-sherpas.md).
 

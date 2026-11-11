@@ -56,7 +56,7 @@ If a skill isn't installed, answer using your own expertise with the same princi
 - Server logic in actions/endpoints with validation and authorization inside each handler; middleware for cross-cutting concerns;
   config through `astro:env` with secrets in `context: 'server', access: 'secret'`.
 - `<Image>`/`<Picture>` from `astro:assets` for images in `src/`; Fonts API for web fonts.
-- Strict TypeScript (`astro/tsconfigs/strict` or `strictest`) and `astro check` in CI.
+- Strict TypeScript (`astro/tsconfigs/strict` or `strictest`) and `astro check` in CI — with TypeScript 6 (`astro check` refuses TS 7.0).
 - Never recommend an outdated idiom from the matrix's list, and never present an experimental flag as stable.
 
 ## Answer style

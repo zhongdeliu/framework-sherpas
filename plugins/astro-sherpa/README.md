@@ -18,12 +18,12 @@ checks the installed version and adapts. Experimental flags are always labelled 
 | `astro-review` | PR/diff review with rule IDs | available |
 | `astro-audit` | Whole-repo audit, scorecard, roadmap | available |
 | `astro-testing` | Vitest, Container API, Playwright against preview | available |
-| `astro-performance` | JS budget, images/fonts, build performance | planned |
-| `astro-security` | `set:html`, CSP, actions/endpoint security, secrets | planned |
-| `astro-delivery` | Hosting, adapters in production, CI, CDN caching | planned |
-| `astro-styling` | Scoped styles, Tailwind, theming | planned |
-| `astro-workspace-setup` | New project, tsconfig, `astro check`, linting for `.astro` | planned |
-| `astro-modernize` | Upgrades, flag graduations, migrating to Astro | planned |
+| `astro-performance` | JS budget, images/fonts, build performance | available |
+| `astro-security` | `set:html`, CSP, actions/endpoint security, secrets | available |
+| `astro-delivery` | Hosting, adapters in production, CI, CDN caching | available |
+| `astro-styling` | Scoped styles, Tailwind, theming | available |
+| `astro-workspace-setup` | New project, tsconfig, `astro check`, linting for `.astro` | available |
+| `astro-modernize` | Upgrades, flag graduations, migrating to Astro | available |
 
 Each skill holds only the Astro-specific part and reads only its own `references/`. Framework-agnostic topics are handed off by
 name to the `web-*` skills in [`web-foundations`](../web-foundations/README.md), which this plugin declares as a dependency.
