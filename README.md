@@ -12,7 +12,7 @@ combines the specialist **playbooks** it needs: architecture, review, audit, tes
 | [`angular-sherpa`](plugins/angular-sherpa/README.md) | `angular-sherpa` | 11 for enterprise Angular | `angular-reviewer`, `angular-auditor` |
 | [`astro-sherpa`](plugins/astro-sherpa/README.md) | `astro-sherpa` | 13 for Astro 7.x | `astro-reviewer`, `astro-auditor` |
 
-Framework plugins depend on `web-foundations`. Plan: [docs/plans/2026-11-04-framework-sherpas.md](docs/plans/2026-11-04-framework-sherpas.md).
+Framework plugins depend on `web-foundations`.
 
 ## How it works
 ```
@@ -77,7 +77,6 @@ plugins/<plugin>/skills/<sherpa>/references/             shared by several playb
 plugins/<plugin>/skills/<sherpa>/playbooks/<name>/PLAYBOOK.md   specialist workflow
 plugins/<plugin>/skills/<sherpa>/playbooks/<name>/*.md          its condensed checklists, decision tables, templates
 plugins/<plugin>/agents/<name>.md                        named subagents (Claude Code)
-docs/plans/                                              design plans
 fixtures/                                                seeded test projects for review/audit probes (never built)
 ```
 
