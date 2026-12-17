@@ -3,22 +3,22 @@
   "owner": {
     "name": "Zhongde Liu"
   },
-  "description": "Expert buddy skill plugins for frontend frameworks, plus shared web foundations.",
+  "description": "One expert sherpa skill per frontend framework, orchestrating specialist playbooks, plus shared web foundations.",
   "plugins": [
     {
       "name": "web-foundations",
       "source": "./plugins/web-foundations",
-      "description": "Framework-agnostic web foundations (web-*): architecture docs, testing, performance, security, delivery, CSS architecture, tooling."
+      "description": "web-sherpa: framework-agnostic architecture docs, testing, performance, security, delivery, CSS architecture and tooling."
     },
     {
       "name": "angular-sherpa",
       "source": "./plugins/angular-sherpa",
-      "description": "Angular expert buddy skills (angular-*) for enterprise Angular applications."
+      "description": "angular-sherpa: one entry skill for enterprise Angular, with specialist playbooks plus reviewer and auditor agents."
     },
     {
       "name": "astro-sherpa",
       "source": "./plugins/astro-sherpa",
-      "description": "Astro expert buddy skills (astro-*) for content-driven sites on Astro 7.x."
+      "description": "astro-sherpa: one entry skill for content-driven sites on Astro 7.x, with specialist playbooks plus reviewer and auditor agents."
     }
   ]
 }

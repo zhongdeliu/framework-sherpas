@@ -1,8 +1,8 @@
 # flawed-ssr — seeded issues
 
-A deliberately broken Astro 7.x source tree (no `node_modules`, never built) for checking `astro-review` / `astro-audit`
-probes and findings. Every seeded issue below should be found; anything else reported is either a real extra issue or a
-false positive to investigate. Secrets in `.env.example` are fake fixture values.
+A deliberately broken Astro 7.x source tree (no `node_modules`, never built) for checking the probes and findings of the `astro-sherpa`
+`review` / `audit` playbooks (inline or via the `astro-reviewer` / `astro-auditor` agents). Every seeded issue below should be
+found; anything else reported is either a real extra issue or a false positive to investigate. Secrets in `.env.example` are fake fixture values.
 
 | # | Issue | Location | Rule |
 |---|---|---|---|

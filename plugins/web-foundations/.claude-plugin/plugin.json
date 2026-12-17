@@ -1,7 +1,7 @@
 {
   "name": "web-foundations",
-  "version": "0.1.0",
-  "description": "Framework-agnostic web frontend foundations: architecture patterns and docs, testing, performance, security, delivery, CSS architecture and tooling.",
+  "version": "0.2.0",
+  "description": "One framework-agnostic web-sherpa skill with playbooks for architecture patterns and docs, testing, performance, security, delivery, CSS architecture and tooling.",
   "author": {
     "name": "Zhongde Liu"
   },

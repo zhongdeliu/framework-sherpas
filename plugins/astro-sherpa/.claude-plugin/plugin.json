@@ -1,7 +1,7 @@
 {
   "name": "astro-sherpa",
-  "version": "0.1.0",
-  "description": "Astro expert buddy: architecture and rendering strategy, islands, content collections, server features (actions, middleware, sessions, caching) and more for Astro 7.x, version-aware back to 5.x.",
+  "version": "0.2.0",
+  "description": "One Astro sherpa skill with specialist playbooks (rendering strategy, islands, content, server features, review, audit, testing, performance, security, delivery, styling, setup, upgrades) plus reviewer and auditor agents, for Astro 7.x, version-aware back to 5.x.",
   "author": {
     "name": "Zhongde Liu"
   },
