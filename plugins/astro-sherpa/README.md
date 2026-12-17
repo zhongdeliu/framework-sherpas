@@ -1,6 +1,6 @@
 # astro-sherpa
 
-An Astro expert buddy for Claude Code: `astro-*` skills for content-driven sites on Astro 7.x, version-aware back to 5.x,
+An Astro expert buddy for Claude Code and other Agent Skills–compatible agents: `astro-*` skills for content-driven sites on Astro 7.x, version-aware back to 5.x,
 built on docs.astro.build and widely accepted frontend engineering practice.
 
 **Stance:** the skills' guidance is the baseline, and existing project conventions override it. Advice targets Astro 7.x but

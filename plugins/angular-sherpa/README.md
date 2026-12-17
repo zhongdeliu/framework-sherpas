@@ -1,6 +1,6 @@
 # angular-sherpa
 
-An Angular expert buddy for Claude Code: 12 skills (`angular-*`) for enterprise Angular work, built on the official
+An Angular expert buddy for Claude Code and other Agent Skills–compatible agents: 12 skills (`angular-*`) for enterprise Angular work, built on the official
 Angular guidance (angular.dev, style guide, best practices) and widely accepted frontend engineering practice,
 with version-aware advice.
 
@@ -34,8 +34,8 @@ After adding the `framework-sherpas` marketplace (see the [repository README](..
 ```bash
 claude plugin install angular-sherpa@framework-sherpas
 ```
-To use skills standalone, copy one or more folders from `skills/`
-into the tool's skills directory, for example `~/.claude/skills/` or `.claude/skills/` inside a project.
+For Copilot, Codex, Cursor and other agents, see [Other agents](../../README.md#other-agents-copilot-codex-cursor-) —
+install the `web-foundations` skills too, since dependencies only resolve in Claude Code.
 
 ## Maintenance notes
 - `angular-review` and `angular-audit` share `angular-best-practices.md` and `red-flag-probes.md`, and `angular-buddy` and

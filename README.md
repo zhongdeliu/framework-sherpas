@@ -1,6 +1,6 @@
 # framework-sherpas
 
-Expert buddy skills for Claude Code, one plugin per frontend framework, plus shared web foundations.
+Expert buddy skills for Claude Code and other Agent Skills–compatible agents (GitHub Copilot, Codex, Cursor, Gemini CLI, …), one plugin per frontend framework, plus shared web foundations.
 Each framework plugin has a `*-buddy` entry skill that routes to its specialists.
 
 ## Plugins
@@ -37,9 +37,17 @@ To try plugins for a single session without installing anything:
 claude --plugin-dir ./framework-sherpas/plugins/astro-sherpa --plugin-dir ./framework-sherpas/plugins/web-foundations
 ```
 
-### Standalone skills
-Each skill folder under `plugins/<plugin>/skills/` also works on its own in any Agent Skills–compatible tool: copy it into
-`~/.claude/skills/` (personal) or `.claude/skills/` (project). Hand-offs to `web-*` skills then fall back to general practice.
+### Other agents (Copilot, Codex, Cursor, …)
+The plugin wrapper is Claude Code–only, but every skill folder under `plugins/<plugin>/skills/` is a plain Agent Skills
+folder (`SKILL.md` + `references/`) that works on its own. Install them with the [`skills` CLI](https://github.com/vercel-labs/skills),
+which places them in the right directory for each agent you pick:
+```bash
+npx skills add <github-user>/framework-sherpas
+```
+Or copy/symlink skill folders into the agent's skills directory yourself (personal or per project; e.g. `~/.claude/skills/` or
+`.claude/skills/` for Claude Code — check your agent's docs for its path). Plugin dependencies aren't resolved outside Claude
+Code, so install the `web-*` skills alongside the framework skills; a skill copied alone falls back to general practice for
+those hand-offs.
 
 ## Layout
 ```

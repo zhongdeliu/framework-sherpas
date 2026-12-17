@@ -1,6 +1,6 @@
 # web-foundations
 
-Framework-agnostic web frontend skills (`web-*`) for Claude Code. The framework plugins (`angular-sherpa`, and `astro-sherpa`
+Framework-agnostic web frontend skills (`web-*`) for Claude Code and other Agent Skills–compatible agents. The framework plugins (`angular-sherpa`, and `astro-sherpa`
 later) keep only the framework-specific part of each topic and hand off here for the rest. You can also use these skills
 directly for questions that aren't tied to one framework.
 

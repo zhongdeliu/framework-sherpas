@@ -19,7 +19,7 @@ Adapt to the version using `references/version-matrix.md`. **Project conventions
 inconsistency or real risk, not taste.
 
 ## Route to a specialist
-Hand off (invoke the skill) when the request is clearly one of these; answer directly for quick questions.
+Hand off (load and follow that skill) when the request is clearly one of these; answer directly for quick questions.
 
 | Intent | Skill |
 |---|---|

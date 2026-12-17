@@ -22,7 +22,7 @@ inconsistency or real risk, not taste. When an API detail matters, verify it wit
 (`https://mcp.docs.astro.build/mcp`) if connected, else docs.astro.build.
 
 ## Route to a specialist
-Hand off (invoke the skill) when the request is clearly one of these; answer directly for quick questions.
+Hand off (load and follow that skill) when the request is clearly one of these; answer directly for quick questions.
 
 | Intent | Skill |
 |---|---|
