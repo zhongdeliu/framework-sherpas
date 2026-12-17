@@ -39,7 +39,7 @@ plugin declares as a dependency.
 | `astro-reviewer` | Runs the `review` playbook in a subagent and returns the review. Read-only, never posts to the PR |
 | `astro-auditor` | Runs the `audit` playbook in a subagent and writes the report (default `docs/audit/astro-audit-<date>.md`). Runs networked commands only when the request approves them |
 
-The sherpa delegates to them automatically; you can also @-mention them (`@astro-sherpa:astro-reviewer`). Outside Claude
+The sherpa always delegates reviews and audits to them, even for a one-file PR; you can also @-mention them (`@astro-sherpa:astro-reviewer`). Outside Claude
 Code, the sherpa runs both playbooks inline.
 
 ## Install

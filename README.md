@@ -27,7 +27,7 @@ you ──▶ astro-sherpa (SKILL.md: project read, routing table, core opinions
   framework work. You can also call it directly with a playbook name as the first word: `/astro-sherpa review`, `/angular-sherpa audit`,
   `/web-sherpa security`. In Claude Code the full names are `astro-sherpa:astro-sherpa` etc.; the `/` menu completes them.
 - **Named agents** (Claude Code only): the reviewer and auditor run the `review` / `audit` playbooks in a subagent, so a long
-  review doesn't fill the main conversation. The sherpa delegates to them automatically; you can also call them yourself
+  review doesn't fill the main conversation. The sherpa always delegates reviews and audits to them; you can also call them yourself
   (`@astro-sherpa:astro-reviewer`). They're read-only except for the audit report file. They never post to a PR.
 
 ## Install

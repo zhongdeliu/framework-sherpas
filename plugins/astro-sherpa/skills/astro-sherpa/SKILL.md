@@ -48,9 +48,10 @@ files only when a step needs them. If the request starts with a playbook name (`
 Orchestration rules:
 - **Several concerns** (e.g. "add login" → `server` + `security`; "new blog" → `architect` + `content`): name the playbooks you'll
   use, read them one at a time, and merge the results into one answer — don't load playbooks the task doesn't need.
-- **Review and audit are heavy.** In Claude Code, delegate them to the `astro-reviewer` / `astro-auditor` agents from this plugin (`astro-sherpa:astro-reviewer`, `astro-sherpa:astro-auditor`)
-  when they're available (the subagent keeps the main context clean): pass the scope (PR number, branch, paths, report location)
-  and relay their report. If they aren't available, follow the playbook inline.
+- **Review and audit always run in a subagent.** In Claude Code, always delegate them to the `astro-reviewer` /
+  `astro-auditor` agents (`astro-sherpa:astro-reviewer`, `astro-sherpa:astro-auditor`), whatever the size of the diff or repo,
+  even a one-file PR. Don't run the `review` or `audit` playbook inline. Pass the scope (PR number, branch, paths, report location)
+  and relay their report. Follow the playbook inline only when the agents aren't available (outside Claude Code).
 - **Framework-agnostic depth** (pattern catalog and ADR/C4, test strategy/Playwright/BDD, CWV/CDN, OWASP/headers/auth,
   CI/CD/containers/observability, CSS methodology, linting/TypeScript rules) belongs to the `web-sherpa` skill: invoke it and name
   the topic. Playbooks write this as `web-sherpa` (topic). If `web-sherpa` isn't installed, answer from general practice
