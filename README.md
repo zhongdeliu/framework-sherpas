@@ -33,7 +33,7 @@ you ──▶ astro-sherpa (SKILL.md: project read, routing table, core opinions
 ## Install
 Add the marketplace once, then install the plugins you want. Framework plugins pull in `web-foundations` automatically.
 ```bash
-claude plugin marketplace add <github-user>/framework-sherpas
+claude plugin marketplace add zhongdeliu/framework-sherpas
 ```
 ```bash
 claude plugin install astro-sherpa@framework-sherpas
@@ -61,7 +61,7 @@ Agent Skills folder (`SKILL.md` + `playbooks/` + `references/`) that works on it
 and audit inline. Install them with the [`skills` CLI](https://github.com/vercel-labs/skills), which places them in the right
 directory for each agent you pick:
 ```bash
-npx skills add <github-user>/framework-sherpas
+npx skills add zhongdeliu/framework-sherpas
 ```
 Or copy/symlink the sherpa folders into the agent's skills directory yourself (personal or per project; e.g. `~/.claude/skills/` or
 `.claude/skills/` for Claude Code — check your agent's docs for its path). Plugin dependencies aren't resolved outside Claude
